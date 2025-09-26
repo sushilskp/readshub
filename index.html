@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reads Hub — Self Development & Motivational Books</title>
+  <style>
+    /* ----------------- BASE RESET ----------------- */
+    :root{
+      --bg:#0f1724; --card:#0b1220; --text:#e6eef8; --muted:#9fb0c8; --accent:#7c5cff; --glass: rgba(255,255,255,0.04);
+      --success:#2dd4bf; --danger:#ff6b6b; --gold:#ffb86b; --radius:14px; --pad:18px;
+    }
+    [data-theme='light']{ --bg:#f6f9fc; --card:#ffffff; --text:#0b1220; --muted:#4b5563; --accent:#6c5ce7; --glass: rgba(11,18,32,0.03);} 
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+    html,body,#app{height:100%}
+    body{background:linear-gradient(180deg,var(--bg),#081126);color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+
+    /* ---------- LAYOUT ---------- */
+    .container{max-width:1100px;margin:28px auto;padding:18px}
+    header{display:flex;align-items:center;gap:18px;justify-content:space-between}
+    .logo{display:flex;gap:12px;align-items:center}
+    .brand h1{font-size:20px;letter-spacing:0.3px;margin-bottom:-3px}
+    .brand p{font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:10px;align-items:center}
+    .nav-link{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted)}
+    .nav-link.active{background:linear-gradient(90deg,var(--accent),#50c2ff);color:white}
+
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{padding:10px 14px;border-radius:12px;background:var(--glass);backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#50c2ff);color:white;border:none}
+
+    /* ---------- HERO ---------- */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:22px;margin-top:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:var(--radius);padding:var(--pad);box-shadow:0 6px 30px rgba(5,12,30,0.6)}
+    .hero-left h2{font-size:26px;margin-bottom:6px}
+    .hero-left p{color:var(--muted);margin-bottom:14px}
+
+    /* ---------- BOOK GRID ---------- */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:18px}
+    .book{border-radius:12px;padding:12px;background:var(--card);display:flex;flex-direction:column;gap:10px;min-height:320px}
+    .book img{width:100%;height:170px;object-fit:cover;border-radius:10px}
+    .book h3{font-size:16px}
+    .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+    .price{font-weight:800}
+
+    .book-actions{display:flex;gap:8px;margin-top:auto}
+    .link{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);cursor:pointer}
+
+    /* ---------- DETAILS PAGE ---------- */
+    .details{display:grid;grid-template-columns:350px 1fr;gap:18px}
+    .cover-large{border-radius:12px;overflow:hidden}
+    .details h2{margin-bottom:6px}
+    .tabs{display:flex;gap:8px;margin-top:10px}
+
+    /* ---------- CART / WISHLIST ---------- */
+    .list{display:flex;flex-direction:column;gap:12px}
+    .list .item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;background:var(--card)}
+    .totals{margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(0,0,0,0.12), transparent)}
+
+    /* ---------- FOOTER ---------- */
+    footer{margin-top:28px;padding:18px;border-radius:12px;background:transparent;color:var(--muted);display:flex;justify-content:space-between}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.details{grid-template-columns:1fr}.container{padding:12px}}
+    @media (max-width:520px){header{flex-direction:column;align-items:flex-start;gap:12px}}
+
+    /* ---------- small utilities ---------- */
+    .muted{color:var(--muted)}
+    .pill{padding:6px 8px;border-radius:999px;background:var(--glass);font-size:13px}
+    input,select{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);outline:none}
+  </style>
+</head>
+<body data-theme="dark">
+  <div id="app">
+    <div class="container">
+      <header>
+        <div class="logo">
+          <!-- Inline SVG Logo -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <rect width="24" height="24" rx="6" fill="url(#g)" />
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#7c5cff"/>
+                <stop offset="1" stop-color="#50c2ff"/>
+              </linearGradient>
+            </defs>
+            <path d="M6 8c0-1.657 1.343-3 3-3h6v10" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+            <path d="M9 8v8c0 .552.448 1 1 1h6" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+          </svg>
+          <div class="brand">
+            <h1>Reads Hub</h1>
+            <p class="muted">Self-Development • Motivational • Growth</p>
+          </div>
+        </div>
+
+        <nav id="main-nav">
+          <a href="#home" class="nav-link" data-link>Home</a>
+          <a href="#books" class="nav-link" data-link>Books</a>
+          <a href="#about" class="nav-link" data-link>About</a>
+          <a href="#contact" class="nav-link" data-link>Contact</a>
+        </nav>
+
+        <div class="actions">
+          <button class="btn" id="theme-toggle" title="Toggle theme">🌗</button>
+          <button class="btn" id="wishlist-btn" title="Wishlist">♡ <span id="wish-count">0</span></button>
+          <button class="btn" id="cart-btn">🛒 <span id="cart-count">0</span></button>
+          <button class="btn primary" id="login-btn">Login</button>
+        </div>
+      </header>
+
+      <main id="main" style="margin-top:18px"></main>
+
+      <footer>
+        <div>© 2024 Reads Hub. All rights reserved.</div>
+        <div class="muted">.</div>
+      </footer>
+      </div>
+
+  <!-- LOGIN / MODALS -->
+  <div id="modal-root" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;z-index:60">
+    <div id="modal" style="width:420px;max-width:100%;background:var(--card);border-radius:16px;padding:18px;box-shadow:0 12px 50px rgba(0,0,0,0.6)">
+      <h3 id="modal-title">Login</h3>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+        <input id="email" placeholder="Email or phone" />
+        <input id="password" type="password" placeholder="Password" />
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+          <button class="btn" id="modal-close">Cancel</button>
+          <button class="btn primary" id="modal-submit">Sign In</button>
+        </div>
+        <small class="muted">Tip: This demo uses local client-side authentication. Replace with server-side PHP/Node logic for production.</small>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ----------------- DATA -----------------
+    const BOOKS = [
+      {id:'b1',title:'Atomic Habits',author:'James Clear',price:399,cover:'Atomic Habits.jpg',pages:320,desc:'Tiny changes, remarkable results. Practical strategies to form good habits, break bad ones, and master the tiny behaviors that lead to extraordinary outcomes.'},
+      {id:'b2',title:'The Power of Habit',author:'Charles Duhigg',price:350,cover:'The Power of Habit.jpg',pages:416,desc:'Explores the science behind why habits exist and how they can be changed to transform businesses, communities, and our lives.'},
+      {id:'b3',title:'Mindset',author:'Carol S. Dweck',price:299,cover:'Mindset.jpg',pages:288,desc:'Shows how success in school, work, sports, the arts, and almost every area of human endeavor can be dramatically influenced by how we think about our talents and abilities.'},
+      {id:'b4',title:'The 7 Habits of Highly Effective People',author:'Stephen R. Covey',price:499,cover:'The 7 Habits of Highly Effective People.jpg',pages:432,desc:'A classic that presents a principle-centered approach for solving personal and professional problems.'},
+      {id:'b5',title:'Grit',author:'Angela Duckworth',price:279,cover:'Grit.jpg',pages:352,desc:'Explores why talent isn’t enough and why passion and perseverance are a winning combination for success.'},
+      {id:'b6',title:'The Subtle Art of Not Giving a F*ck',author:'Mark Manson',price:250,cover:'1.jpg',pages:224,desc:'A counterintuitive approach to living a good life by choosing what to care about.'}
+    ];
+
+    // ----------------- UTILITIES -----------------
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+    // localStorage keys
+    const CART_KEY = 'reads_cart_v1';
+    const WISH_KEY = 'reads_wish_v1';
+    const USER_KEY = 'reads_user_v1';
+
+    // state
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+    let wish = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+    let user = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+
+    // ----------------- ROUTER -----------------
+    function navigate(){
+      const hash = location.hash.replace('#','') || 'home';
+      const [route, param] = hash.split('/');
+      // update active nav
+      $$('[data-link]').forEach(a=> a.classList.toggle('active', a.getAttribute('href')===('#'+route)));
+
+      if(route==='home') renderHome();
+      else if(route==='books') renderBooks();
+      else if(route==='book' && param) renderBookDetail(param);
+      else if(route==='cart') renderCart();
+      else if(route==='wishlist') renderWishlist();
+      else if(route==='about') renderAbout();
+      else if(route==='contact') renderContact();
+      else if(route==='checkout') renderCheckout();
+      else renderHome();
+    }
+    window.addEventListener('hashchange', navigate);
+
+    // ----------------- RENDERERS -----------------
+    function renderHome(){
+      const html = `
+        <section class="hero">
+          <div class="card hero-left">
+            <h2>Welcome to Reads Hub</h2>
+            <p class="muted">Curated self-development and motivational books to help you grow — handpicked for focus, habits, mindset and grit.</p>
+            <div style="display:flex;gap:10px;margin-top:12px">
+              <a href="#books" class="btn primary">Browse Books</a>
+              <a href="#about" class="btn">Why Reads Hub?</a>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <h3 style="margin-bottom:8px">Top Picks</h3>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                ${BOOKS.slice(0,3).map(b=>`<div style="min-width:160px"><img src="${b.cover}" style="width:100%;height:90px;object-fit:cover;border-radius:8px"/><div style="margin-top:6px;font-weight:700">${b.title}</div><div class="muted" style="font-size:13px">₹ ${b.price}</div></div>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Featured</h3>
+            <img src="${BOOKS[0].cover}" style="width:100%;border-radius:10px;margin-top:8px;height:260px;object-fit:cover"/>
+            <p class="muted" style="margin-top:8px">${BOOKS[0].desc}</p>
+            <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">
+              <a class="btn primary" href="#book/${BOOKS[0].id}">View Book</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:18px">
+          <h3>All Books</h3>
+          <div class="grid">${BOOKS.map(renderBookCard).join('')}</div>
+        </section>
+      `;
+      $('#main').innerHTML = html;
+      attachBookCardEvents();
+    }
+
+    function renderBooks(){
+      const html = `
+        <section class="card">
+          <h3>Books Collection</h3>
+          <div class="grid">${BOOKS.map(renderBookCard).join('')}</div>
+        </section>
+      `;
+      $('#main').innerHTML = html;
+      attachBookCardEvents();
+    }
+
+    function renderBookCard(b){
+      return `
+        <article class="book card">
+          <img src="${b.cover}" alt="${b.title}" />
+          <h3>${b.title}</h3>
+          <div class="muted">by ${b.author}</div>
+          <div class="meta"><div>${b.pages} pages</div><div class="price">₹ ${b.price}</div></div>
+          <div class="book-actions">
+            <button class="link" data-open="${b.id}">Open</button>
+            <button class="link" data-wish="${b.id}">Wishlist</button>
+            <button class="link" data-cart="${b.id}">Add to Cart</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function attachBookCardEvents(){
+      $$('[data-open]').forEach(btn=>btn.addEventListener('click', e=>{const id=btn.getAttribute('data-open'); location.hash = '#book/'+id}));
+      $$('[data-wish]').forEach(btn=>btn.addEventListener('click', e=>{const id=btn.getAttribute('data-wish'); toggleWish(id)}));
+      $$('[data-cart]').forEach(btn=>btn.addEventListener('click', e=>{const id=btn.getAttribute('data-cart'); addToCart(id)}));
+      updateCounts();
+    }
+
+    function renderBookDetail(id){
+      const book = BOOKS.find(b=>b.id===id);
+      if(!book){ renderHome(); return }
+      const html = `
+        <section class="card details">
+          <div class="cover-large">
+            <img src="${book.cover}" style="width:100%;height:100%;object-fit:cover;border-radius:12px" />
+          </div>
+          <div>
+            <h2>${book.title}</h2>
+            <div class="muted">by ${book.author} • ${book.pages} pages</div>
+            <div style="margin-top:12px;font-size:18px;font-weight:800">₹ ${book.price}</div>
+            <div style="margin-top:12px">${book.desc}</div>
+
+            <div style="display:flex;gap:10px;margin-top:14px">
+              <button class="btn primary" id="buy-now">Buy Now</button>
+              <button class="btn" id="add-cart">Add to Cart</button>
+              <button class="btn" id="add-wish">Add to Wishlist</button>
+            </div>
+
+            <div style="margin-top:14px">
+              <h4>About this book</h4>
+              <p class="muted">A concise description to help you decide. For more information, we recommend checking the preview or author pages.</p>
+            </div>
+          </div>
+        </section>
+      `;
+      $('#main').innerHTML = html;
+
+      $('#buy-now').addEventListener('click', ()=>{ addToCart(book.id); location.hash='#checkout' });
+      $('#add-cart').addEventListener('click', ()=>{ addToCart(book.id)});
+      $('#add-wish').addEventListener('click', ()=>{ toggleWish(book.id)});
+
+      updateCounts();
+    }
+
+    function renderCart(){
+      const items = Object.entries(cart).map(([id,qty])=>{ const b=BOOKS.find(x=>x.id===id); return {...b, qty}});
+      const html = `
+        <section class="card">
+          <h3>Your Cart</h3>
+          ${items.length?`<div class="list">${items.map(i=>`<div class="item"><img src="${i.cover}" style="width:72px;height:72px;object-fit:cover;border-radius:8px"/><div style="flex:1"><strong>${i.title}</strong><div class="muted">by ${i.author}</div></div><div style="text-align:right"><div class="price">₹ ${i.price}</div><div class="muted">Qty: <input type="number" min="0" value="${i.qty}" data-qty="${i.id}" style="width:66px;margin-top:6px" /></div></div></div>`).join('')}</div>
+          <div class="totals">
+            <div style="display:flex;justify-content:space-between"><div class="muted">Subtotal</div><div class="price">₹ ${calcSubtotal(items)}</div></div>
+            <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end"><a class="btn" href="#books">Continue shopping</a><a class="btn primary" href="#checkout">Checkout</a></div>
+          </div>`: '<div class="muted">Your cart is empty. Browse books to add.</div>'}
+        </section>
+      `;
+      $('#main').innerHTML = html;
+      $$('[data-qty]').forEach(inp=>inp.addEventListener('change',e=>{ const id=inp.getAttribute('data-qty'); const q=Math.max(0,parseInt(inp.value)||0); if(q===0) delete cart[id]; else cart[id]=q; saveCart(); renderCart(); }));
+      updateCounts();
+    }
+
+    function renderWishlist(){
+      const items = wish.map(id=>BOOKS.find(b=>b.id===id)).filter(Boolean);
+      const html = `
+        <section class="card">
+          <h3>Your Wishlist</h3>
+          ${items.length?`<div class="grid">${items.map(b=>`<div class="book card"><img src="${b.cover}"/><h3>${b.title}</h3><div class="muted">by ${b.author}</div><div class="meta"><div>${b.pages} pages</div><div class="price">₹ ${b.price}</div></div><div style="display:flex;gap:8px;margin-top:auto"><button class="btn" onclick="location.hash='#book/${b.id}';">Open</button><button class="btn" onclick="toggleWish('${b.id}')">Remove</button><button class="btn primary" onclick="addToCart('${b.id}')">Add to Cart</button></div></div>`).join('')}</div>`: '<div class="muted">Wishlist is empty.</div>'}
+        </section>
+      `;
+      $('#main').innerHTML = html;
+      updateCounts();
+    }
+
+    function renderAbout(){
+      $('#main').innerHTML = `
+        <section class="card">
+          <h3>About Reads Hub</h3>
+          <p class="muted" style="margin-top:8px">Reads Hub curates the best practical self-development books to help you build habits, mindset and grit. This single-file web app is a fully client-side prototype designed to be converted to a multi-file server-backed site (PHP/Node) for production.</p>
+          <ul style="margin-top:12px;color:var(--muted)"><li>Responsive premium theme</li><li>Cart, Wishlist, Checkout flow (client-side)</li><li>Dark & Light theme</li><li>Easy to connect to server-side payment gateway and PHP endpoints</li></ul>
+        </section>
+      `;
+    }
+
+    function renderContact(){
+      $('#main').innerHTML = `
+        <section class="card">
+          <h3>Contact</h3>
+          <p class="muted">For support or partnership: <strong>support@readshub.example</strong> (replace with your real email)</p>
+          <form id="contact-form" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <input name="name" placeholder="Your name" />
+            <input name="email" placeholder="Email" />
+            <textarea name="message" placeholder="Message" style="min-height:100px;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text)"></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn">Send</button></div>
+          </form>
+        </section>
+      `;
+      $('#contact-form').addEventListener('submit', e=>{ e.preventDefault(); alert('Message ready to send. Hook this to your server-side email endpoint (PHP) for production.'); });
+    }
+
+    function renderCheckout(){
+      const items = Object.entries(cart).map(([id,qty])=>{ const b=BOOKS.find(x=>x.id===id); return {...b, qty}});
+      if(!items.length){ location.hash='#cart'; return }
+      const subtotal = calcSubtotal(items);
+      $('#main').innerHTML = `
+        <section class="card">
+          <h3>Checkout</h3>
+          <div style="display:flex;gap:18px;flex-wrap:wrap">
+            <div style="flex:1;min-width:260px">
+              <label>Full name</label>
+              <input id="c-name" placeholder="Your name" />
+              <label style="margin-top:8px">Address</label>
+              <input id="c-address" placeholder="Street, City, PIN" />
+              <label style="margin-top:8px">Payment method</label>
+              <select id="pay-method"><option value="upi">UPI</option><option value="card">Card</option><option value="cod">Cash on delivery</option></select>
+              <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="location.hash='#cart'">Back</button><button class="btn primary" id="pay-now">Pay ₹ ${subtotal}</button></div>
+            </div>
+            <div style="width:320px">
+              <h4>Order summary</h4>
+              <div class="list">${items.map(i=>`<div class="item"><img src="${i.cover}" style="width:64px;height:64px;object-fit:cover;border-radius:8px"><div style="flex:1"><strong>${i.title}</strong><div class="muted">Qty ${i.qty}</div></div><div class="price">₹ ${i.price*i.qty}</div></div>`).join('')}</div>
+              <div class="totals"><div style="display:flex;justify-content:space-between"><div class="muted">Total</div><div class="price">₹ ${subtotal}</div></div></div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      $('#pay-now').addEventListener('click', ()=>{
+        // Simulated payment processing
+        const name = $('#c-name').value.trim();
+        const address = $('#c-address').value.trim();
+        if(!name||!address){ alert('Please enter name and address.'); return }
+        const method = $('#pay-method').value;
+        // For production: call server-side PHP endpoint which then interacts with a payment gateway (Razorpay/PayU/Stripe).
+        // Example: POST /create_order.php with cart data, then redirect to gateway.
+        if(method==='cod'){
+          alert('Order placed with Cash on Delivery. Thank you!'); clearCart(); location.hash='#home';
+        } else {
+          alert('Simulated '+method+' payment successful. Thank you!'); clearCart(); location.hash='#home';
+        }
+      });
+    }
+
+    // ----------------- CART / WISHLIST -----------------
+    function addToCart(id, qty=1){ cart[id] = (cart[id]||0) + qty; saveCart(); updateCounts(); showToast('Added to cart'); }
+    function clearCart(){ cart = {}; saveCart(); updateCounts(); }
+    function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+    function toggleWish(id){ if(wish.includes(id)){ wish = wish.filter(x=>x!==id); showToast('Removed from wishlist') } else { wish.push(id); showToast('Added to wishlist') } localStorage.setItem(WISH_KEY, JSON.stringify(wish)); updateCounts(); navigate(); }
+
+    function updateCounts(){ $('#cart-count').innerText = Object.values(cart).reduce((s,n)=>s+Number(n),0) || 0; $('#wish-count').innerText = wish.length || 0 }
+    function calcSubtotal(items){ return items.reduce((s,i)=>s + (i.price * i.qty),0) }
+
+    // ----------------- THEME -----------------
+    const themeToggle = $('#theme-toggle');
+    function toggleTheme(){ const cur = document.body.getAttribute('data-theme') || 'dark'; const next = cur==='dark'?'light':'dark'; document.body.setAttribute('data-theme', next); localStorage.setItem('reads_theme', next); }
+    themeToggle.addEventListener('click', toggleTheme);
+    (function initTheme(){ const t = localStorage.getItem('reads_theme') || 'dark'; document.body.setAttribute('data-theme', t); })();
+
+    // ----------------- MODAL LOGIN -----------------
+    const modalRoot = $('#modal-root');
+    $('#login-btn').addEventListener('click', ()=>{ openModal('Login'); });
+    $('#modal-close').addEventListener('click', closeModal);
+    $('#modal-submit').addEventListener('click', ()=>{
+      const em = $('#email').value.trim(); const pw = $('#password').value.trim();
+      if(!em||!pw){ alert('Enter email and password'); return }
+      user = {email:em}; localStorage.setItem(USER_KEY, JSON.stringify(user)); closeModal(); $('#login-btn').innerText = 'Account'; showToast('Signed in');
+    });
+    function openModal(title){ $('#modal-title').innerText = title; modalRoot.style.display='flex'; }
+    function closeModal(){ modalRoot.style.display='none'; }
+
+    // ----------------- NAV BUTTONS -----------------
+    $('#cart-btn').addEventListener('click', ()=> location.hash='#cart');
+    $('#wishlist-btn').addEventListener('click', ()=> location.hash='#wishlist');
+
+    // ----------------- TOAST -----------------
+    function showToast(msg){ const t = document.createElement('div'); t.innerText = msg; t.style.position='fixed'; t.style.right='18px'; t.style.bottom='18px'; t.style.padding='10px 14px'; t.style.borderRadius='10px'; t.style.background='linear-gradient(90deg,var(--accent),#50c2ff)'; t.style.boxShadow='0 8px 30px rgba(0,0,0,0.4)'; t.style.zIndex='90'; document.body.appendChild(t); setTimeout(()=>t.style.opacity=0,2200); setTimeout(()=>t.remove(),2800); }
+
+    // ----------------- SIMPLE INIT -----------------
+    function init(){
+      // restore cart structure (ensure numbers)
+      for(const k in cart) cart[k]=Number(cart[k])||1;
+      updateCounts();
+      navigate();
+    }
+
+    init();
+
+    // ----------------- NOTES / PRODUCTION TIPS -----------------
+    /*
+      Production notes (inside file so you have them):
+      - This single HTML file is a client-side prototype. To use PHP: rename to .php and implement server endpoints for login, cart, orders.
+      - For payments integrate a gateway (Razorpay/PayU/Stripe) from server-side to create secure orders.
+      - Replace client-side localStorage auth with server sessions (PHP: session_start()).
+      - Use prepared statements when storing order/customer data in DB.
+    */
+  </script>
+</body>
+</html>
